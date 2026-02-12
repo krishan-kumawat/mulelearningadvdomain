@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain:mule-domain
+        xmlns:db="http://www.mulesoft.org/schema/mule/db"
+        xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+        xmlns:http="http://www.mulesoft.org/schema/mule/http"
+        xmlns="http://www.mulesoft.org/schema/mule/core"
+        xmlns:domain="http://www.mulesoft.org/schema/mule/ee/domain" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xsi:schemaLocation="
+               http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+               http://www.mulesoft.org/schema/mule/ee/domain http://www.mulesoft.org/schema/mule/ee/domain/current/mule-domain-ee.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd">
+
+    <!-- configure here resource to be shared within the domain -->
+	<http:listener-config name="Domain_Http_Listner_Config" doc:name="HTTP Listener config" doc:id="637d98dd-d564-43bd-acb3-af7117a5b836" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<secure-properties:config name="Domain_Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="1908378b-2b0b-4e3f-9473-3bada4c5da1a" file="app-secure-${myenv}.yaml" key="mulesoft">
+		<secure-properties:encrypt algorithm="Blowfish" />
+	</secure-properties:config>
+	<global-property doc:name="Global Property" doc:id="fb40659c-5174-4d6b-aa5b-2544873bec9c" name="myenv" value="dev" />
+	<configuration-properties doc:name="Configuration properties" doc:id="674e17dd-5b7c-4102-834a-c02d7bfff4a2" file="app-${myenv}.yaml" />
+	<db:config name="Domain_Database_Config" doc:name="Database Config" doc:id="0cddf1e9-945e-4e48-b967-51b9b33f8e5e" >
+		<db:my-sql-connection host="${db.host}" port="3306" user="${secure::db.username}" password="${secure::db.password}" database="${db.name}"/>
+	</db:config>
+
+
+</domain:mule-domain>
